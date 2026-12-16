@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 20 10% 12%;
+
+    --card: 30 30% 98%;
+    --card-foreground: 20 10% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 10% 12%;
+
+    --primary: 20 10% 12%;
+    --primary-foreground: 40 30% 96%;
+
+    --secondary: 35 40% 95%;
+    --secondary-foreground: 20 10% 12%;
+
+    --muted: 30 20% 94%;
+    --muted-foreground: 20 8% 46%;
+
+    --accent: 270 40% 72%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 20% 88%;
+    --input: 30 20% 88%;
+    --ring: 40 50% 55%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Jasmine Delta brand tokens */
+    --champagne: 40 30% 96%;
+    --gold: 40 50% 55%;
+    --gold-light: 40 60% 75%;
+    --gold-shimmer: 40 65% 65%;
+    --lavender: 270 40% 72%;
+    --lavender-soft: 270 40% 94%;
+    --coral: 12 80% 65%;
+    --coral-soft: 12 60% 93%;
+    --mint: 160 40% 55%;
+    --mint-soft: 160 40% 93%;
+    --vanilla: 40 45% 88%;
+    --indigo-deep: 235 50% 25%;
+    --sapphire: 220 65% 45%;
+
+    --shadow-luxury: 0 8px 40px -12px hsl(40 50% 55% / 0.15);
+    --shadow-glow: 0 0 40px -8px hsl(40 50% 55% / 0.2);
+    --shadow-soft: 0 4px 32px -8px hsl(20 10% 12% / 0.08);
+    --shadow-card: 0 8px 40px -12px hsl(20 10% 12% / 0.06);
+    --shadow-elevated: 0 20px 60px -16px hsl(20 10% 12% / 0.12);
+  }
+
+  .dark {
+    --background: 20 10% 6%;
+    --foreground: 40 30% 96%;
+    --card: 20 10% 8%;
+    --card-foreground: 40 30% 96%;
+    --popover: 20 10% 8%;
+    --popover-foreground: 40 30% 96%;
+    --primary: 40 30% 96%;
+    --primary-foreground: 20 10% 12%;
+    --secondary: 20 12% 15%;
+    --secondary-foreground: 40 30% 96%;
+    --muted: 20 12% 15%;
+    --muted-foreground: 30 10% 55%;
+    --accent: 270 40% 72%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 40 30% 96%;
+    --border: 20 12% 18%;
+    --input: 20 12% 18%;
+    --ring: 40 50% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-serif-display {
+    font-family: 'Cormorant Garamond', 'Georgia', serif;
+  }
+
+  .glass {
+    @apply bg-white/60 backdrop-blur-xl border border-white/30;
+  }
+
+  .glass-dark {
+    background: hsla(20, 10%, 12%, 0.6);
+    backdrop-filter: blur(24px);
+    border: 1px solid hsla(40, 30%, 96%, 0.1);
+  }
+
+  .squircle {
+    border-radius: 1.5rem;
+  }
+
+  .squircle-sm {
+    border-radius: 1rem;
+  }
+
+  .shadow-luxury {
+    box-shadow: var(--shadow-luxury);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--gold)), hsl(var(--gold-shimmer)), hsl(var(--gold-light)));
+  }
+
+  .text-gradient-lavender {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--lavender)), hsl(var(--coral)));
+  }
+
+  .bg-gold-texture {
+    background: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--gold-shimmer)) 50%, hsl(var(--gold)) 100%);
+  }
+
+  .bg-champagne-gradient {
+    background: linear-gradient(180deg, hsl(var(--champagne)) 0%, hsl(var(--background)) 100%);
+  }
+
+  .bg-lavender-gradient {
+    background: linear-gradient(180deg, hsl(var(--lavender-soft)) 0%, hsl(var(--background)) 100%);
+  }
+
+  .bg-coral-gradient {
+    background: linear-gradient(180deg, hsl(var(--coral-soft)) 0%, hsl(var(--background)) 100%);
+  }
+
+  .bg-mint-gradient {
+    background: linear-gradient(180deg, hsl(var(--mint-soft)) 0%, hsl(var(--background)) 100%);
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .animate-ticker {
+    animation: ticker 30s linear infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .animate-shimmer {
+    background-size: 200% auto;
+    animation: shimmer 4s linear infinite;
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 20px -4px hsl(var(--gold) / 0.3); }
+    50% { box-shadow: 0 0 30px -2px hsl(var(--gold) / 0.5); }
+  }
+
+  .animate-glow-pulse {
+    animation: glow-pulse 2.5s ease-in-out infinite;
+  }
+}
