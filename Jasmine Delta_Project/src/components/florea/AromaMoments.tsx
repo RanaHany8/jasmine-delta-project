@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import aromaMomentsImg from "@/assets/aroma-moments.jpg";
 import { ArrowRight, Droplets, Wind, Stars } from "lucide-react";
 
 const fragranceLayers = [
   {
     id: "top",
-    img: "https://cdn11.bigcommerce.com/s-ilgxsy4t82/images/stencil/1280x1280/products/289734/904159/GC_solarjasmine_EDP_1__50811.1721796988.jpg?c=1&imbypass=on",
+    img: aromaMomentsImg,
     title: "Top Notes: Solar Jasmine",
     subtitle: "The Luminous Start",
     desc: "The ethereal first encounter; a radiant burst of hand-picked Jasmine Sambac and citrus zest that defines the opening silhouette.",
